@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Combat Arena</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Welcome Page -->
+    <div class="container" id="welcome-page">
+      <div class="welcome-container">
+        <h1 class="welcome-title">Color Combat Arena</h1>
+        <p class="welcome-subtitle">Match It. Beat It. Win It.</p>
+
+        <div class="player-input-group">
+          <label for="player1-name" class="form-label">Player 1 Name</label>
+          <input
+            type="text"
+            class="form-control player-input"
+            id="player1-name"
+            placeholder="Enter Player 1 name"
+            maxlength="15"
+          />
+        </div>
+
+        <div class="player-input-group">
+          <label for="player2-name" class="form-label">Player 2 Name</label>
+          <input
+            type="text"
+            class="form-control player-input"
+            id="player2-name"
+            placeholder="Enter Player 2 name"
+            maxlength="15"
+          />
+        </div>
+
+        <button id="start-game-btn" class="btn start-game-btn">
+          Start Game
+        </button>
+
+        <div class="mt-4">
+          <h3>How to Play</h3>
+          <p>
+            Players can take turns trying to match the target color. When it's
+            your turn, click on the color circle that matches the target color.
+            The faster you match, the more points you get! First player to reach
+            50 points wins.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Page (Hidden Initially) -->
+    <div class="container" id="game-page">
+      <div class="header">
+        <h1 class="game-title"></h1>
+        <p class="lead" id="game-subtitle"></p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-10">
+          <div class="game-container" id="game-container">
+            <!-- Game instructions -->
+            <div class="instructions">
+              <h4>Color Combat Arena</h4>
+            </div>
+
+            <!-- Player information area -->
+            <div class="player-container">
+              <!-- Player 1 area -->
+              <div class="player player-1 active" id="player-1">
+                <div class="player-name" id="player-1-name">Player 1</div>
+                <div class="player-score" id="player-1-score">0</div>
+                <div class="player-status" id="player-1-status">
+                  Current Turn
+                </div>
+              </div>
+              <!-- Player 2 area -->
+              <div class="player player-2" id="player-2">
+                <div class="player-name" id="player-2-name">Player 2</div>
+                <div class="player-score" id="player-2-score">0</div>
+                <div class="player-status" id="player-2-status">Waiting</div>
+              </div>
+            </div>
+
+            <!-- Round information display -->
+            <div class="round-info">Round: <span id="round">1</span></div>
+
+            <!-- Timer display -->
+            <div class="timer" id="timer">10</div>
+
+            <!-- Target color display -->
+            <div class="target-color" id="target-color"></div>
+
+            <!-- Game message display -->
+            <div class="message" id="message">
+              Player 1's turn! Find the matching color!
+            </div>
+
+            <!-- Color options container -->
+            <div class="color-options" id="color-options">
+              <!-- Color options will be dynamically generated here -->
+            </div>
+
+            <!-- Game control buttons -->
+            <div class="game-controls">
+              <button id="reset-btn" class="btn btn-custom">Reset Game</button>
+              <button id="back-btn" class="btn btn-secondary">
+                Back to Menu
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Winner overlay (hidden by default) -->
+    <div class="winner-overlay" id="winner-overlay">
+      <div class="winner-content">
+        <div class="winner-title">Game Over!</div>
+        <div class="winner-name" id="winner-name">Player 1 Wins!</div>
+        <button id="play-again-btn" class="btn btn-custom">Play Again</button>
+        <button id="menu-btn" class="btn btn-secondary mt-2">
+          Back to Menu
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
